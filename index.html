@@ -103,7 +103,7 @@ function hero(t,o){const h=HERO,{x,y,w}=h,hh=h.h,open=back((t-2.9)/.6),dance=t>D
  if(o.kind=="shop"){const n=9,aw=w*.98/n;for(let i=0;i<n;i++){g.fillStyle=i%2?C.cream:C.red;g.beginPath();g.moveTo(x-w*.45+i*w*.9/n,y-hh+15);g.lineTo(x-w*.45+(i+1)*w*.9/n,y-hh+15);g.lineTo(x-w*.49+(i+1)*aw,y-hh+29);g.arc(x-w*.49+(i+.5)*aw,y-hh+29,aw/2,0,Math.PI);g.closePath();g.fill()}}
  if(o.brand){const bw=104,bh=bw*258/678+10;g.fillStyle="#fff";rr(x-bw/2-6,y-hh-36,bw+12,bh,4);g.fill();g.drawImage(logo,x-bw/2,y-hh-31,bw,bw*258/678)}else{
  const sw=w*.86,sy=y-hh-9;g.fillStyle=C.hi;rr(x-sw/2,sy-2,sw,24,3);g.fill();g.strokeStyle=C.sun;g.lineWidth=1.6;rr(x-sw/2+2.5,sy+.5,sw-5,19,2);g.stroke();
- g.fillStyle=C.sun;g.textAlign="center";g.textBaseline="middle";let fs=15;const nm=(o.name||"Our house").toUpperCase();do{g.font=`400 ${fs}px Bungee`;fs-=.4}while(g.measureText(nm).width>sw-14&&fs>4);g.fillText(nm,x,sy+10.6)}
+ g.fillStyle=C.sun;g.textAlign="center";g.textBaseline="middle";let fs=15;const nm=(o.name||"Trade Lenda").toUpperCase();do{g.font=`400 ${fs}px Bungee`;fs-=.4}while(g.measureText(nm).width>sw-14&&fs>4);g.fillText(nm,x,sy+10.6)}
   for(const s of[-1,1])for(let i=0;i<9;i++){const u=i/8,bx=x+s*(w*.57)*u+s*0,by=y-hh+26+Math.sin(u*Math.PI)*0;if(o.kind=="shop")continue;const yy=y-hh+17+Math.sin((u*2%1)*Math.PI)*5,on=(i+Math.floor(t/BEAT/2))%2;g.fillStyle=on?C.cream:C.red;g.beginPath();g.arc(x+s*w*.48*u,yy,2.3,0,7);g.fill()}}
 function lines(txt,font,max){g.font=font;const out=[];for(const p of txt.split("\n")){let l="";for(const w of p.split(/\s+/)){const n=l?l+" "+w:w;if(g.measureText(n).width>max&&l){out.push(l);l=w}else l=n}out.push(l)}return out}
 function block(txt,fam,size,col,y,t,a,b,maxL=3,wt=400){if(t<a||t>b)return y;let L;do{L=lines(txt,`${wt} ${size}px ${fam}`,620);size-=2}while((L.length>maxL||L.some(l=>g.measureText(l).width>640))&&size>22);size+=2;
@@ -120,7 +120,7 @@ function photo(t,o){const p=o.photo;if(!p||t<4.1||t>14.45)return;
  g.fillStyle="rgba(2,20,45,.45)";rr(6,10,w,h,w*.02);g.fill();g.fillStyle="#fff";rr(0,0,w,h,w*.02);g.fill();
  const pr=p.width/p.height,sw=pr>ar?p.height*ar:p.width,sh=pr>ar?p.height:p.width/ar;g.drawImage(p,(p.width-sw)/2,(p.height-sh)*.35,sw,sh,b,b,iw,ih);
  const lh=st*.68,lw=lh*678/258;g.drawImage(logo,w-b*1.6-lw,b+ih+(st-lh)/2,lw,lh);
- const nm=o.name?(o.kind=="home"?`The ${o.name} house`:o.name):(o.kind=="home"?"Our house":"Our shop");let fs=w*.062;g.fillStyle="#054b98";g.textAlign="left";g.textBaseline="middle";do{g.font=`600 ${fs}px "Be Vietnam Pro"`;fs*=.95}while(g.measureText(nm).width>w-lw-b*5&&fs>w*.02);g.fillText(nm,b*1.8,b+ih+st/2);g.restore()}
+ const nm=o.name?(o.kind=="home"?`The ${o.name} house`:o.name):(o.kind=="home"?"Trade Lenda":"Our shop");let fs=w*.062;g.fillStyle="#054b98";g.textAlign="left";g.textBaseline="middle";do{g.font=`600 ${fs}px "Be Vietnam Pro"`;fs*=.95}while(g.measureText(nm).width>w-lw-b*5&&fs>w*.02);g.fillText(nm,b*1.8,b+ih+st/2);g.restore()}
 function draw(t,o){
  const sk=g.createLinearGradient(0,0,0,H);sk.addColorStop(0,C.hi);sk.addColorStop(.75,C.lo);g.fillStyle=sk;g.fillRect(0,0,W,H);
  g.fillStyle=C.cream;for(const[x,y,r,p]of stars){g.globalAlpha=.35+.3*Math.sin(t*1.5+p);g.beginPath();g.arc(x,y,r,0,7);g.fill()}g.globalAlpha=1;
